@@ -538,40 +538,8 @@ var TileLayer = Layer.extend(
      * @param {int} Percent opacity to use
      */
     /**
-     * Returns true for layers that must use the same additive composition
-     * as the Helioviewer 3D renderer.
-     */
-    _usesAdditiveBlending: function () {
-        let imageName =
-            this.image && this.image.name
-                ? String(this.image.name).toUpperCase()
-                : "";
-
-        let labels =
-            this.image && Array.isArray(this.image.uiLabels)
-                ? this.image.uiLabels
-                : [];
-
-        let instrumentIsSpice = labels.some(label => {
-            return label &&
-                String(label.name).toUpperCase() === "SPICE";
-        });
-
-        return imageName.includes("SPICE") ||
-            instrumentIsSpice;
-    },
-
-    /**
-     * Applies the closest CSS equivalent of Three.js AdditiveBlending.
-     *
-     * Three.js:
-     *     destination + opacity * source
-     *
-     * CSS:
-     *     mix-blend-mode: plus-lighter
-     *
-     * "screen" is used only as a fallback for browsers that do not support
-     * plus-lighter.
+     * Applies layer opacity. All layers, including SPICE, composite with
+     * normal blending so they render the same as any other tile layer.
      */
     _applyLayerCompositing: function () {
         let opacity = parseFloat(this.opacity);
@@ -585,26 +553,10 @@ var TileLayer = Layer.extend(
             Math.min(100, opacity)
         );
 
-        let blendMode = "normal";
-
-        if (this._usesAdditiveBlending()) {
-            let supportsPlusLighter =
-                window.CSS &&
-                typeof window.CSS.supports === "function" &&
-                window.CSS.supports(
-                    "mix-blend-mode",
-                    "plus-lighter"
-                );
-
-            blendMode = supportsPlusLighter
-                ? "plus-lighter"
-                : "screen";
-        }
-
         $(this.domNode).css({
             "opacity": opacity / 100,
             "filter": "none",
-            "mix-blend-mode": blendMode
+            "mix-blend-mode": "normal"
         });
     },
 
