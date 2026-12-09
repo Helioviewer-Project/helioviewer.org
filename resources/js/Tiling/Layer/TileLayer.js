@@ -534,10 +534,6 @@ var TileLayer = Layer.extend(
     },
 
     /**
-     * @description Update the tile layer's opacity
-     * @param {int} Percent opacity to use
-     */
-    /**
      * Applies layer opacity. All layers, including SPICE, composite with
      * normal blending so they render the same as any other tile layer.
      */
@@ -664,8 +660,8 @@ var TileLayer = Layer.extend(
     _loadStaticProperties: function () {
         this.domNode.css("z-index", -10 - parseInt(this.order, 10));//this.domNode.css("z-index", parseInt(this.layeringOrder, 10) - 10);
 
-        // Apply opacity and the instrument-specific composition mode even
-        // when opacity is 100%. SPICE still needs additive blending at 100%.
+        // Apply layer opacity and normal compositing to the container,
+        // even at 100%, so any previous styles are reset.
         this._applyLayerCompositing();
 
         // visibility
@@ -701,8 +697,7 @@ var TileLayer = Layer.extend(
      * @param {Function} onTileLoadComplete -- callback function to this.tileLoader.onTileLoadComplete
      * @returns {String} URL to retrieve the requested tile
      *
-     * IE: CSS opacities do not behave properly with absolutely positioned elements. Opacity is therefor
-     * set at tile-level.
+     * Opacity is applied to the layer container (see _applyLayerCompositing), never to individual tiles.
      */
     getTile: function (event, x, y, tileset, onTileLoadComplete) {
         var top, left, ts, img, rf, emptyTile;
@@ -719,11 +714,6 @@ var TileLayer = Layer.extend(
         img = this.setImageProperties();
 
         img = $(img).addClass("tile").css({"left": left, "top": top}).attr("alt", "");
-
-        // IE (can only adjust opacity at the image level)
-        if (!$.support.opacity) {
-            img.css("opacity", this.opacity / 100);
-        }
 
         const renderTile = () => {
             if (tileset >= this.tileset) {
