@@ -43,7 +43,8 @@ function Viewport3D({ active, visible, layers, date, coordinator, onFail, onLoad
       {/* If enabled, show the 3D viewport. This can be turned on and off anytime. */}
       <Canvas style={{ visibility: visible ? "visible" : "hidden" }} orthographic={true} fallback={<CanvasFallback />}>
         {/* Set up the camera controls */}
-        <CameraControls ref={controls} dollySpeed={dollySpeed} />
+        {/* camera-controls >= 2.10 applies truckSpeed (default 2) to orthographic panning; 1 keeps the sun under the cursor. */}
+        <CameraControls ref={controls} dollySpeed={dollySpeed} truckSpeed={1} />
         {/* Render the 3D viewport from the current state */}
         {/* This is only done if 3D mode is turned on, which happens once per session and cannot be turned off. */}
         {active ? (
