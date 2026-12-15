@@ -9,19 +9,9 @@ import { Vector3 } from "three";
  * geometry, but unlike coronagraph planes they must remain visible over the
  * front of the solar sphere.
  */
-const SPICE_SOURCES = [
-  601,
-  602,
-  603,
-  604,
-  605,
-  606,
-  607,
-  608
-];
+const SPICE_SOURCES = [601, 602, 603, 604, 605, 606, 607, 608];
 
-const isSpiceSource = (sourceId) =>
-  SPICE_SOURCES.indexOf(sourceId) !== -1;
+const isSpiceSource = (sourceId) => SPICE_SOURCES.indexOf(sourceId) !== -1;
 
 /**
  * Returns the computed render priority for this instance based on the observatory and index.

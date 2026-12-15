@@ -18,7 +18,7 @@ function makeLayer() {
     tileset: 0,
     _tiles: {},
     getTileURL: () => "about:blank",
-    tileLoader: { reloadTiles: () => {} },
+    tileLoader: { reloadTiles: () => {} }
   });
 }
 
